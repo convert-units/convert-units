@@ -37,6 +37,8 @@ It's also possible to limit the measures configured. This allows for smaller pac
 ```js
 import configureMeasurements from 'convert-units';
 import volume from 'convert-units/definitions/volume';
+import mass from 'convert-units/definitions/mass';
+import length from 'convert-units/definitions/length';
 
 /*
   `configureMeasurements` is a closure that accepts a directory
