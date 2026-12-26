@@ -605,6 +605,32 @@ export function buildUnitCache<
 
 type Entries<T, S extends keyof T> = [S, T[keyof T]];
 
+// Infer systems and units per measure while checking inline unit definitions.
+type ConfiguredMeasures<M> = {
+  [K in keyof M]-?: {
+    systems: {
+      [S in keyof M[K]]: { [U in keyof M[K][S]]: Unit };
+    };
+    anchors?: NonNullable<Measure<string, string>['anchors']>;
+  };
+};
+type KeysOf<T> = T extends unknown ? keyof T & string : never;
+type UnitKeys<T> = T extends unknown ? KeysOf<T[keyof T]> : never;
+type InferredConverter<M, TValue> = Converter<
+  (keyof M & string) | `${keyof M & number}`,
+  KeysOf<M[keyof M]>,
+  UnitKeys<M[keyof M]>,
+  TValue
+>;
+
+// Let generic records fall through to the existing overloads when no keys can be inferred.
+function configureMeasurements<M extends object = never>(
+  measures: ConfiguredMeasures<M>
+): (value?: number) => InferredConverter<M, number>;
+function configureMeasurements<TValue, M extends object = never>(
+  measures: ConfiguredMeasures<M>,
+  cls: Wrapper<TValue>
+): (value?: number) => InferredConverter<M, TValue>;
 function configureMeasurements<
   TMeasures extends string,
   TSystems extends string,
