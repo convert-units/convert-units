@@ -8,11 +8,13 @@ export type DataTransferRateUnits =
 
 export type DataTransferRateSystems = 'bit' | 'byte' | 'IECBit' | 'IECByte';
 
-export type DataTransferRateBitUnits = 'bps' | 'kbps' | 'Mbps' | 'Gbps' | 'Tbps';
+export type DataTransferRateBitUnits =
+  'bps' | 'kbps' | 'Mbps' | 'Gbps' | 'Tbps';
 export type DataTransferRateByteUnits =
   'Bps' | 'kBps' | 'MBps' | 'GBps' | 'TBps';
 export type DataTransferRateIECBitUnits = 'Kibps' | 'Mibps' | 'Gibps' | 'Tibps';
-export type DataTransferRateIECByteUnits = 'KiBps' | 'MiBps' | 'GiBps' | 'TiBps';
+export type DataTransferRateIECByteUnits =
+  'KiBps' | 'MiBps' | 'GiBps' | 'TiBps';
 
 const bit: Record<DataTransferRateBitUnits, Unit> = {
   bps: {
