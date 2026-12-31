@@ -1108,6 +1108,28 @@ Packaged Units
 </details>
 
 <details>
+<summary>Data Transfer Rate</summary>
+* bps
+* kbps
+* Mbps
+* Gbps
+* Tbps
+* Bps
+* kBps
+* MBps
+* GBps
+* TBps
+* Kibps
+* Mibps
+* Gibps
+* Tibps
+* KiBps
+* MiBps
+* GiBps
+* TiBps
+</details>
+
+<details>
 <summary>Illuminance</summary>
 * lx
 * ft-cd
