@@ -20,6 +20,7 @@ test('measures', () => {
       'area',
       'charge',
       'current',
+      'dataTransferRate',
       'digital',
       'each',
       'energy',
