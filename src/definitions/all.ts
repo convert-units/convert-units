@@ -12,6 +12,10 @@ import apparentPower, {
 import area, { AreaSystems, AreaUnits } from './area.js';
 import charge, { ChargeSystems, ChargeUnits } from './charge.js';
 import current, { CurrentSystems, CurrentUnits } from './current.js';
+import dataTransferRate, {
+  DataTransferRateSystems,
+  DataTransferRateUnits,
+} from './dataTransferRate.js';
 import digital, { DigitalSystems, DigitalUnits } from './digital.js';
 import each, { EachSystems, EachUnits } from './each.js';
 import electricalConductivity, {
@@ -70,6 +74,7 @@ export type AllMeasuresSystems =
   | AreaSystems
   | ChargeSystems
   | CurrentSystems
+  | DataTransferRateSystems
   | DigitalSystems
   | EachSystems
   | ElectricalConductivitySystems
@@ -104,6 +109,7 @@ export type AllMeasuresUnits =
   | AreaUnits
   | ChargeUnits
   | CurrentUnits
+  | DataTransferRateUnits
   | DigitalUnits
   | EachUnits
   | ElectricalConductivityUnits
@@ -138,6 +144,7 @@ export type AllMeasures =
   | 'area'
   | 'charge'
   | 'current'
+  | 'dataTransferRate'
   | 'digital'
   | 'each'
   | 'electricalConductivity'
@@ -175,6 +182,7 @@ const allMeasures: Record<
   area,
   charge,
   current,
+  dataTransferRate,
   digital,
   each,
   electricalConductivity,
