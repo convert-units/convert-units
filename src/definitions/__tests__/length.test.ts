@@ -12,14 +12,14 @@ test('ft to ft-us', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
   });
-  expect(convert(1).from('ft').to('ft-us')).toBe(0.999998000004);
+  expect(convert(1).from('ft').to('ft-us')).toBeCloseTo(0.999998, 12);
 });
 
 test('ft-us to ft', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
   });
-  expect(convert(1).from('ft-us').to('ft')).toBe(1.000002);
+  expect(convert(1).from('ft-us').to('ft')).toBeCloseTo(1 / 0.999998, 12);
 });
 
 test('in to in', () => {
@@ -110,7 +110,14 @@ test('m to ft-us', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
   });
-  expect(convert(1).from('m').to('ft-us')).toBeCloseTo(3.28084);
+  expect(convert(1200).from('m').to('ft-us')).toBeCloseTo(3937, 9);
+});
+
+test('ft-us to m', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  expect(convert(3937).from('ft-us').to('m')).toBeCloseTo(1200, 9);
 });
 
 test('mm to ft', () => {
