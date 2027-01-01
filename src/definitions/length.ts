@@ -91,7 +91,11 @@ const imperial: Record<LengthImperialUnits, Unit> = {
       singular: 'US Survey Foot',
       plural: 'US Survey Feet',
     },
-    to_anchor: 1.000002,
+    // 1 ft = 0.3048 m = 0.999998 US survey feet (1200/3937 m each).
+    to_anchor: {
+      numerator: 1,
+      denominator: 0.999998,
+    },
   },
   ft: {
     name: {
